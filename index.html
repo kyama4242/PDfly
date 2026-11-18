@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Papertrail — Your PDF library</title>
+    <meta name="description" content="A calm, focused home for every PDF you need." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Papertrail home">
+          <span class="brand-mark">P</span>
+          <span>papertrail</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#library"><span class="nav-icon">▦</span>Library</a>
+          <a class="nav-link" href="#recent"><span class="nav-icon">◷</span>Recent</a>
+          <a class="nav-link" href="#favorites"><span class="nav-icon">♡</span>Favorites</a>
+        </nav>
+
+        <div class="sidebar-section">
+          <p class="eyebrow">Collections</p>
+          <a class="collection-link" href="#work"><span class="dot dot-blue"></span>Work</a>
+          <a class="collection-link" href="#learning"><span class="dot dot-yellow"></span>Learning</a>
+          <a class="collection-link" href="#personal"><span class="dot dot-coral"></span>Personal</a>
+          <button class="add-collection" type="button">+ Add collection</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="storage-label"><span>Storage</span><strong>2.4 GB / 10 GB</strong></div>
+          <div class="progress-track"><span></span></div>
+          <button class="upgrade-button" type="button">Upgrade storage <span>↗</span></button>
+          <div class="profile">
+            <div class="avatar">AK</div>
+            <div><strong>Alex Kim</strong><small>Free plan</small></div>
+            <button class="more-button" aria-label="Profile options">•••</button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content" id="library">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">P</span> papertrail</div>
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search your library..." aria-label="Search your library" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="icon-button notification-button" aria-label="Notifications">♢<span></span></button>
+          <button class="upload-button" id="uploadButton"><span>+</span> Upload PDF</button>
+          <input id="fileInput" type="file" accept="application/pdf" hidden />
+        </header>
+
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Tuesday, November 18, 2026</p>
+            <h1>Good morning, Alex <span>✦</span></h1>
+            <p class="hero-copy">Everything you need, right where you left it.</p>
+          </div>
+          <div class="hero-stat"><strong id="pdfCount">24</strong><span>PDFs in your library</span></div>
+        </section>
+
+        <section class="toolbar" aria-label="Library filters">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All files <span>24</span></button>
+            <button class="filter-tab" data-filter="recent">Recently viewed</button>
+            <button class="filter-tab" data-filter="shared">Shared with me</button>
+          </div>
+          <div class="view-actions">
+            <button class="sort-button" id="sortButton">Recently added <span>⌄</span></button>
+            <button class="view-button active" aria-label="Grid view">⊞</button>
+            <button class="view-button" aria-label="List view">☷</button>
+          </div>
+        </section>
+
+        <section class="file-section">
+          <div class="section-heading"><h2>All files</h2><span id="resultCount">6 shown</span></div>
+          <div class="file-grid" id="fileGrid">
+            <article class="file-card featured" data-name="Q4 2026 Brand Guidelines" data-category="work" data-recent="true">
+              <div class="file-preview preview-orange"><span class="preview-label">BRAND<br />GUIDELINES</span><strong>Q4<br /><em>2026</em></strong><small>STUDIO NORTH</small></div>
+              <div class="file-info"><div><h3>Q4 2026 Brand Guidelines</h3><p>PDF · 12.8 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
+              <div class="file-meta"><span>Opened 2 hours ago</span><span class="file-tag tag-work">Work</span></div>
+            </article>
+            <article class="file-card" data-name="Product Roadmap — H2 2026" data-category="work" data-recent="true">
+              <div class="file-preview preview-navy"><span class="preview-label">PRODUCT<br />ROADMAP</span><strong>H2<br /><em>2026</em></strong><small>INTERNAL PLANNING</small></div>
+              <div class="file-info"><div><h3>Product Roadmap — H2 2026</h3><p>PDF · 4.2 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
+              <div class="file-meta"><span>Opened yesterday</span><span class="file-tag tag-work">Work</span></div>
+            </article>
+            <article class="file-card" data-name="The Creative Act" data-category="learning" data-recent="false">
+              <div class="file-preview preview-lilac"><span class="preview-label">THE<br />CREATIVE</span><strong>ACT</strong><small>RICK RUBIN</small></div>
+              <div class="file-info"><div><h3>The Creative Act</h3><p>PDF · 8.6 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
+              <div class="file-meta"><span>Added Nov 12, 2026</span><span class="file-tag tag-learning">Learning</span></div>
+            </article>
+            <article class="file-card" data-name="Apartment Lease Agreement" data-category="personal" data-recent="false">
+              <div class="file-preview preview-cream"><span class="preview-label">RESIDENTIAL<br />LEASE</span><strong>LEASE<br /><em>AGREEMENT</em></strong><small>2026 — 2027</small></div>
+              <div class="file-info"><div><h3>Apartment Lease Agreement</h3><p>PDF · 1.1 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
+              <div class="file-meta"><span>Added Nov 08, 2026</span><span class="file-tag tag-personal">Personal</span></div>
+            </article>
+            <article class="file-card" data-name="Photography Basics" data-category="learning" data-recent="false">
+              <div class="file-preview preview-green"><span class="preview-label">A FIELD GUIDE TO</span><strong>PHOTO<br />GRAPHY</strong><small>EDITION 04</small></div>
+              <div class="file-info"><div><h3>Photography Basics</h3><p>PDF · 16.4 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
+              <div class="file-meta"><span>Added Nov 04, 2026</span><span class="file-tag tag-learning">Learning</span></div>
+            </article>
+            <article class="file-card" data-name="2025 Tax Documents" data-category="personal" data-recent="false">
+              <div class="file-preview preview-blue"><span class="preview-label">TAX DOCUMENTS</span><strong>2025<br /><em>RECORDS</em></strong><small>PERSONAL ARCHIVE</small></div>
+              <div class="file-info"><div><h3>2025 Tax Documents</h3><p>PDF · 3.8 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
+              <div class="file-meta"><span>Added Oct 31, 2026</span><span class="file-tag tag-personal">Personal</span></div>
+            </article>
+          </div>
+          <div class="empty-state" id="emptyState" hidden>No PDFs match your search.</div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
