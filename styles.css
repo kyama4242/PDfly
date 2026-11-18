@@ -1,17 +1,64 @@
-:root { --ink:#19232a; --muted:#758088; --paper:#fbfcfa; --line:#e4e9e5; --blue:#5572e8; --shadow:0 12px 28px rgba(32,44,43,.07); }
-* { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; color:var(--ink); background:var(--paper); font-family:"DM Sans",sans-serif; } button,input { font:inherit; } button { cursor:pointer; }
-.site-header { height:80px; padding:0 clamp(22px,6vw,92px); display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(251,252,250,.9); position:sticky; top:0; z-index:3; backdrop-filter:blur(14px); }
-.brand { color:var(--ink); text-decoration:none; font:700 19px "Space Grotesk",sans-serif; display:flex; align-items:center; gap:9px; letter-spacing:-.7px; }.brand-mark { width:28px;height:28px;display:grid;place-items:center;color:#fff;background:var(--blue);border-radius:8px;font-size:15px; }
-.desktop-nav { display:flex; gap:33px; margin-left:110px; }.desktop-nav a { color:#8a9499;text-decoration:none;font-size:13px;font-weight:600; padding:31px 0; border-bottom:2px solid transparent; }.desktop-nav a.active { color:var(--ink); border-color:var(--blue); }
-.header-actions { display:flex; gap:17px; align-items:center; }.theme-button,.menu-button { border:0;background:transparent;color:#7e898e;font-size:18px; }.menu-button { display:none; }
-.hero { position:relative; overflow:hidden; min-height:465px; padding:86px 20px 70px; text-align:center; background:#f0f3ff; }.hero-glow { position:absolute; width:560px;height:560px;background:radial-gradient(circle,#dce5ff 0,rgba(240,243,255,0) 68%); top:-220px;left:calc(50% - 280px); }.hero > *:not(.hero-glow) { position:relative; }
-.eyebrow { margin:0;color:#99a3a2;font-size:10px;font-weight:700;letter-spacing:1.9px; }.hero h1 { margin:16px 0 15px; font:700 clamp(42px,6vw,70px)/.98 "Space Grotesk",sans-serif; letter-spacing:-3px; }.hero h1 em { color:var(--blue); font-style:normal; }.hero-copy { margin:0;color:var(--muted);font-size:16px; }
-.tool-search { width:min(600px,90vw); height:58px; margin:34px auto 16px; padding:0 17px; display:flex;align-items:center;text-align:left;background:#fff;border:1px solid #dfe5e7;border-radius:9px;box-shadow:0 12px 24px rgba(55,75,120,.08); }.tool-search span { color:#849097;font-size:25px; transform:rotate(-20deg); }.tool-search input { width:100%;margin-left:11px;border:0;outline:0;color:var(--ink);font-size:14px; }.tool-search kbd { color:#a0a9ae;border:1px solid #e0e5e6;border-radius:4px;padding:3px 7px;font-size:10px;white-space:nowrap; }.quick-links { display:flex;justify-content:center;align-items:center;gap:17px;color:#99a3ae;font-size:11px; }.quick-links button { border:0;background:transparent;padding:0;color:#6178ce;font-size:11px; }
-main { max-width:1200px;margin:0 auto; }.tool-area,.recent-section { padding:75px clamp(22px,5vw,68px) 25px; }.section-top { display:flex;align-items:end;justify-content:space-between; }.section-top h2 { margin:11px 0 0;font:600 24px "Space Grotesk",sans-serif;letter-spacing:-.8px; }.tool-count { color:#a0a9aa;font-size:12px; }
-.categories { display:flex; gap:9px; margin:35px 0 25px; overflow:auto; padding-bottom:3px; }.category { border:1px solid var(--line);border-radius:7px;background:#fff;color:#849096;padding:10px 14px;white-space:nowrap;font-size:12px; }.category span { margin-right:7px;font-size:15px;vertical-align:-1px; }.category.active { color:var(--blue);border-color:#cdd7ff;background:#eef1ff;font-weight:700; }
-.tool-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:14px; }.tool-card { min-height:118px;position:relative;display:flex;align-items:center;gap:16px;padding:19px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;transition:transform .2s,box-shadow .2s,border .2s; }.tool-card:hover { transform:translateY(-3px);box-shadow:var(--shadow);border-color:#ccd5f5; }.tool-icon,.recent-icon { width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:12px;font-size:19px;font-weight:700; }.tool-copy { display:grid;gap:6px; }.tool-copy strong { font-size:14px; }.tool-copy small { color:#929da1;font-size:11px;line-height:1.35; }.arrow { margin-left:auto;align-self:flex-start;color:#a6afb1;font-size:17px; }.coral { color:#d77865;background:#ffebe5; }.violet { color:#8870c6;background:#eeeaff; }.blue { color:#5f7ad5;background:#e8edff; }.yellow { color:#bd9632;background:#fff3d4; }.green { color:#4e9275;background:#e4f5ea; }.lilac { color:#9b6ea9;background:#f6eafa; }.orange { color:#d48752;background:#ffede1; }.pink { color:#cf6d97;background:#ffebf2; }.mint { color:#4b9b93;background:#e0f6f2; }
-.recent-section { border-top:1px solid var(--line);padding-top:55px;padding-bottom:82px; }.section-top a { color:var(--blue);text-decoration:none;font-size:12px; }.recent-list { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:27px; }.recent-card { display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:left;color:#9da6a8; }.recent-card > span:nth-child(2) { display:grid;gap:5px;flex:1; }.recent-card strong { color:var(--ink);font-size:12px; }.recent-card small { font-size:10px; }.empty-state { text-align:center;color:var(--muted);padding:50px; }.toast { position:fixed;left:50%;bottom:22px;z-index:5;transform:translate(-50%,80px);opacity:0;background:var(--ink);color:#fff;padding:12px 17px;border-radius:8px;font-size:12px;transition:.25s; }.toast.show { transform:translate(-50%,0);opacity:1; }
-footer { border-top:1px solid var(--line);padding:30px clamp(22px,6vw,92px);display:flex;align-items:center;gap:26px;color:#929ca0;font-size:11px; } footer nav { margin-left:auto;display:flex;gap:23px; } footer a { color:inherit;text-decoration:none; }
-body.dark { --ink:#eef1ef;--muted:#a0abae;--paper:#12191b;--line:#293638; } body.dark .site-header,body.dark .tool-card,body.dark .recent-card,body.dark .tool-search { background:#192225; } body.dark .hero { background:#182035; } body.dark .category { background:#192225; } body.dark .category.active { background:#222d52; } body.dark .tool-search input { color:var(--ink); } body.dark .hero-glow { opacity:.15; }
-@media (max-width:800px) { .desktop-nav { margin-left:0; }.tool-grid,.recent-list { grid-template-columns:repeat(2,1fr); } }
-@media (max-width:570px) { .site-header { height:68px; }.desktop-nav,.theme-button { display:none; }.menu-button { display:block; }.hero { min-height:440px;padding-top:70px; }.hero h1 { letter-spacing:-2px; }.quick-links { flex-wrap:wrap;gap:8px 13px; }.tool-area,.recent-section { padding-inline:20px; }.tool-grid,.recent-list { grid-template-columns:1fr; }.section-top h2 { font-size:21px; } footer { display:grid;gap:16px; } footer nav { margin-left:0; } }
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --surface:#f2f6ff;
+  --surface-2:#ffffff;
+  --ink:#101a45;
+  --muted:#5a6a9a;
+  --line:#d3ddf5;
+  --forest:#1e2a8a;
+  --forest-2:#1e2a8a;
+  --sakura:#ff6b1a;
+  --sakura-soft:#ffe7d6;
+  --mint:#dce9f8;
+  --gold:#ff6b1a;
+  --shadow:0 18px 50px rgba(30,42,138,.16);
+}
+[data-theme="dark"]{
+  --surface:#0b1230;
+  --surface-2:#141e4a;
+  --ink:#f2f5ff;
+  --muted:#b9c4e8;
+  --line:#2a3870;
+  --forest:#7aa6e8;
+  --forest-2:#1e2a8a;
+  --sakura:#ff8a3d;
+  --sakura-soft:#3a241a;
+  --mint:#1a2a5a;
+  --gold:#ff6b1a;
+  --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,sans-serif}
+.font-display{font-family:"Space Grotesk","DM Sans",system-ui,sans-serif}
+.glass{background:color-mix(in srgb, var(--surface-2) 78%, transparent);backdrop-filter:blur(16px);border:1px solid color-mix(in srgb, var(--line) 85%, transparent)}
+.hero-img{transition:opacity 1s ease, transform 6s ease}
+.hero-img.active{opacity:1;transform:scale(1.02)}
+.hero-img.inactive{opacity:0;transform:scale(1)}
+@keyframes progressFill{from{width:0}to{width:100%}}
+.progress-fill{animation-name:progressFill;animation-timing-function:linear;animation-fill-mode:forwards}
+@keyframes leafFall{0%{transform:translate3d(0,-60px,0) rotate(0deg);opacity:0}8%{opacity:.95}100%{transform:translate3d(42px,108vh,0) rotate(340deg);opacity:0}}
+.leaf{position:absolute;top:-50px;animation-name:leafFall;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none;z-index:3}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.floaty{animation:floaty 4s ease-in-out infinite}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .55s ease both}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{scrollbar-width:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sakura);outline-offset:2px}
+input[type="range"]{accent-color:var(--forest)}
+@keyframes edgeDrift{0%,100%{transform:translate(0,0) rotate(-3deg) scale(1)}33%{transform:translate(6px,-10px) rotate(2deg) scale(1.05)}66%{transform:translate(-5px,6px) rotate(-1deg) scale(1.02)}}
+@keyframes edgeDriftAlt{0%,100%{transform:translate(0,0) rotate(3deg) scale(1)}33%{transform:translate(-7px,8px) rotate(-2deg) scale(1.06)}66%{transform:translate(6px,-6px) rotate(1deg) scale(1.01)}}
+.edge-tile{animation:edgeDrift 7s ease-in-out infinite;will-change:transform}
+.edge-tile-alt{animation:edgeDriftAlt 9s ease-in-out infinite;will-change:transform}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track{animation:marqueeMove 32s linear infinite;will-change:transform}
+.marquee-track-reverse{animation:marqueeMove 38s linear infinite reverse;will-change:transform}
+@keyframes collageFade{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+.collage-fade{animation:collageFade 5s ease-in-out infinite}
+@keyframes petalFall{0%{transform:translate3d(0,-40px,0) rotate(0deg);opacity:0}10%{opacity:.9}100%{transform:translate3d(-38px,108vh,0) rotate(-300deg);opacity:0}}
+.petal{position:absolute;top:-40px;animation-name:petalFall;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none;z-index:4}
