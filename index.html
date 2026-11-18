@@ -1,129 +1,260 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PDfly - PDF Tools</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;background:#f6f8ff;color:#11163a}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:12px 22px;box-shadow:0 2px 20px rgba(0,0,0,.06)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1e2a8a}.brand b{font-family:'Space Grotesk';font-size:26px;line-height:1}.brand span{display:inline-block;background:#ff6b1a;color:#fff;font-size:10px;letter-spacing:2px;padding:4px 8px;border-radius:20px;margin-left:2px}
-.logo{width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid #1e2a8a;display:grid;place-items:center;font-size:22px}
-nav a{margin:0 10px;color:#333;text-decoration:none;font-weight:600}nav a.active{color:#1e2a8a}
-.btn{background:#1e2a8a;color:#fff;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}.btn.orange{background:#ff6b1a}.btn.ghost{background:#eef2ff;color:#1e2a8a}
-.hero{position:relative;overflow:hidden;padding:28px 16px 36px;text-align:center;background:#0f1a4a}
-.hero-bg{position:absolute;inset:0;opacity:.55;transition:opacity .8s}.hero-bg img{width:100%;height:100%;object-fit:cover;filter:blur(2px) brightness(.75)}
-.hero-inner{position:relative;z-index:2}
-.greet{color:#fff;font-size:28px;font-weight:700;margin:8px 0}.greet small{display:block;font-size:15px;font-weight:400;opacity:.9}
-.edge{position:absolute;width:110px;height:74px;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:float 5s ease-in-out infinite;z-index:1}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
-.middle{width:min(680px,92vw);height:360px;object-fit:cover;border-radius:24px;border:5px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.4);margin:16px auto 8px;display:block}
-.controls{display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0}.dot{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.5;border:0;cursor:pointer}.dot.on{opacity:1;background:#ff6b1a;transform:scale(1.3)}
-.voice-card{max-width:640px;margin:22px auto 0;background:rgba(255,255,255,.96);border-radius:20px;padding:18px;box-shadow:0 15px 40px rgba(0,0,0,.25)}
-.mic{width:68px;height:68px;border-radius:50%;background:#ff6b1a;color:#fff;font-size:28px;border:0;cursor:pointer;box-shadow:0 0 0 8px #ffe3d1}.mic.listening{background:#e11d48;animation:pulse 1s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,26,.5)}100%{box-shadow:0 0 0 18px transparent}}
-.quote-wrap{display:flex;justify-content:flex-end;padding:18px 16px 0}.quote{width:min(520px,92vw);background:#fff;border-left:5px solid #ff6b1a;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{padding:8px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;cursor:pointer}.chip.on{background:#1e2a8a;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.card{background:#fff;border-radius:16px;padding:16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.06);border:1px solid #eef0ff}.card b{font-size:17px}.card small{color:#666;display:block;margin-top:4px;line-height:1.4}
-.how{margin-top:36px}.how-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);margin-bottom:16px}.how-card img{width:100%;height:200px;object-fit:cover;display:block}.how-body{padding:16px}.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.step{flex:1;min-width:140px;background:#f6f8ff;border-radius:12px;padding:10px}.step.hl{background:#ffe8d6;border:2px solid #ff6b1a}
-footer{text-align:center;padding:24px;color:#666}.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:16px}.modal.open{display:grid}.box{background:#fff;border-radius:20px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
-input{width:100%;padding:12px;border:2px solid #ddd;border-radius:12px;font-size:16px;margin:10px 0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;display:none;z-index:99}
-</style></head>
+</head>
 <body>
-<header><a class="brand" href="#"><div class="logo">📖</div><div><b>PDfly</b><span>PDF TOOLS</span></div></a><nav><a class="active" href="#tools">All tools</a><a href="#how">How to Use</a><a href="#quotes">Quotes</a></nav><button class="btn ghost" onclick="changeName()">Change Name</button></header>
 
-<section class="hero">
-<div class="hero-bg"><img id="bgImg" src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1600&q=80"></div>
-<img class="edge" style="left:12px;top:18px" src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400&q=70">
-<img class="edge" style="right:12px;top:18px;animation-delay:1s" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=70">
-<img class="edge" style="left:12px;bottom:18px;animation-delay:2s" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=70">
-<img class="edge" style="right:12px;bottom:18px;animation-delay:.5s" src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&q=70">
-<div class="hero-inner">
-<div style="color:#ffd9c2;letter-spacing:3px;font-weight:700">YOUR EVERYDAY TOOLKIT</div>
-<div class="greet" id="greet">Good Evening, Friend 👋<small>Welcome to PDfly — Let your PDFs fly.</small></div>
-<h1 style="color:#fff;margin:4px 0;font-family:'Space Grotesk';font-size:42px;line-height:1">Small tools.<br><em style="color:#ffb88a">Big time saved.</em></h1>
-<img class="middle" id="midImg" src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1200&q=80" alt="Forest">
-<div style="color:#fff;font-weight:600" id="cap">Bamboo Forest • Real Photo • Forest</div>
-<div class="controls"><button class="btn" onclick="prevSlide()">‹ Prev</button><span id="dots"></span><button class="btn" onclick="nextSlide()">Next ›</button><button class="btn orange" id="playBtn" onclick="togglePlay()">⏸ Pause</button></div>
-<label style="background:#fff;display:flex;gap:8px;align-items:center;max-width:560px;margin:10px auto;padding:12px 14px;border-radius:999px"><span>⌕</span><input id="search" oninput="filterTools()" placeholder="What do you need to do? e.g. Merge PDF" style="border:0;outline:0;flex:1;margin:0;padding:0"><kbd>⌘ K</kbd></label>
-<div style="color:#fff">Popular: <button class="btn ghost" onclick="setSearch('Merge PDF')">Merge PDF</button> <button class="btn ghost" onclick="setSearch('QR Code')">QR code</button> <button class="btn ghost" onclick="setSearch('Unit Converter')">Unit converter</button></div>
+<header>
+<h1>PDfly</h1>
+<p>PDF TOOLS</p>
+<p>Let your PDFs fly. Merge, Compress, Convert in seconds.</p>
+<nav>
+<a href="#tools">All Tools</a>
+<a href="#how">How to Use</a>
+<a href="#quotes">Quotes</a>
+</nav>
+</header>
 
-<div class="voice-card"><h3 style="margin:0">🎙️ Voice Recognition — Center</h3><p style="margin:6px 0;color:#666">Tap mic and say a tool name. Example: “Merge PDF”</p>
-<button class="mic" id="micBtn" onclick="startVoice()">🎤</button><div id="transcript" style="margin:10px 0;font-weight:600">—</div>
-<div><button class="btn" onclick="testVoice()">🔊 Test Voice</button> <button class="btn ghost" id="voiceToggle" onclick="toggleVoice()">Voice: ON</button></div></div>
-</div></section>
-
-<div class="quote-wrap"><div class="quote" id="quotes"><h3 style="margin:0">🌍 Real Words From Around The World</h3><p id="qText" style="font-size:18px;font-weight:600">“Fall seven times and stand up eight.”</p><p id="qAuthor" style="color:#666">— Japanese Proverb • Japan</p><div><button class="btn" onclick="prevQuote()">‹</button> <button class="btn" onclick="nextQuote()">›</button> <button class="btn orange" onclick="speakQuote()">🔊 Hear Quote</button> <button class="btn ghost" onclick="shuffleQuote()">Shuffle</button></div></div></div>
+<hr>
 
 <main>
-<section id="tools"><h2>Tools for every little task</h2><div class="chips" id="cats"></div><div class="grid" id="grid"></div></section>
-<section class="how" id="how"><h2>⭐ How To Use Every Tool — With Pictures</h2><p>Click any card or Play Demo to see steps 1 → 2 → 3.</p><div id="howList"></div></section>
-<section id="recent"><h2>Recently used</h2><p>Merge PDF • Used 2 hours ago &nbsp;|&nbsp; Unit Converter • Yesterday &nbsp;|&nbsp; Word Counter • Monday</p></section>
-</main>
-<footer><div style="font-size:32px">📖</div><b style="color:#1e2a8a;font-size:22px">PDfly</b> <span style="background:#ff6b1a;color:#fff;padding:2px 8px;border-radius:20px;font-size:11px">PDF TOOLS</span><p>Useful tools, without the clutter. • Let your PDFs fly.</p></footer>
 
-<div class="modal" id="nameModal"><div class="box"><div style="font-size:44px;text-align:center">📖</div><h2 style="text-align:center">Welcome to PDfly 🌸</h2><p style="text-align:center;color:#666">What's your name?</p><input id="nameInput" placeholder="Enter your name"><button class="btn" style="width:100%" onclick="saveName()">Save & Continue →</button><button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeModal()">Skip</button></div></div>
-<div class="modal" id="toolModal"><div class="box"><h2 id="mTitle"></h2><img id="mImg" style="width:100%;height:180px;object-fit:cover;border-radius:14px"><p id="mDesc"></p><div id="mSteps"></div><button class="btn" onclick="closeTool()">Close</button></div></div>
-<div class="toast" id="toast"></div>
+<section>
+<h2>Welcome to PDfly</h2>
+<p id="greet">Good Evening, Friend! Welcome to PDfly.</p>
+<form onsubmit="saveName(event)">
+<label>What is your name?</label><br>
+<input type="text" id="nameInput" placeholder="Enter your name">
+<button type="submit">Save Name</button>
+</form>
+</section>
+
+<hr>
+
+<section>
+<h2>Images - Forest, Temple, Bamboo, Mountain</h2>
+<p>Middle Image - Main Image:</p>
+<img id="middleImg" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1000&q=80" alt="Forest" width="600">
+<p id="caption">Forest - Real Photo</p>
+<button onclick="prevSlide()">Prev</button>
+<button onclick="nextSlide()">Next</button>
+<button onclick="togglePlay()" id="playBtn">Pause</button>
+
+<h3>Images spread on edges - Landing images:</h3>
+<img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400&q=70" alt="Bamboo Forest" width="200">
+<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&q=70" alt="Temple in Forest" width="200">
+<img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=70" alt="Mountain" width="200">
+<img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=400&q=70" alt="Temple" width="200">
+<img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=400&q=70" alt="Forest Path" width="200">
+</section>
+
+<hr>
+
+<section>
+<h2>Voice Recognition - Center</h2>
+<p>Tap mic and say a tool name. Example: Merge PDF</p>
+<button onclick="startVoice()">Mic - Speak</button>
+<p id="transcript">-</p>
+<button onclick="testVoice()">Test Voice</button>
+<button onclick="toggleVoice()" id="voiceBtn">Voice: ON</button>
+</section>
+
+<hr>
+
+<section id="quotes">
+<h2>Real Words From Around The World</h2>
+<blockquote id="quoteText">Fall seven times and stand up eight.</blockquote>
+<p id="quoteAuthor">Japanese Proverb - Japan</p>
+<button onclick="prevQuote()">Prev Quote</button>
+<button onclick="nextQuote()">Next Quote</button>
+<button onclick="speakQuote()">Hear Quote</button>
+<button onclick="shuffleQuote()">Shuffle</button>
+</section>
+
+<hr>
+
+<section>
+<h2>Search Tools</h2>
+<input type="text" id="search" placeholder="Search: Merge PDF" oninput="renderTools()">
+<p>Popular: Merge PDF, QR Code, Unit Converter</p>
+</section>
+
+<hr>
+
+<section id="tools">
+<h2>All Tools</h2>
+<ul id="toolList"></ul>
+</section>
+
+<hr>
+
+<section id="how">
+<h2>Main - How To Use Every Tool - With Pictures</h2>
+<p>Click Play Demo to hear steps 1, 2, 3.</p>
+<div id="howList"></div>
+</section>
+
+<hr>
+
+<section>
+<h2>Recently Used</h2>
+<ul>
+<li>Merge PDF - Used 2 hours ago</li>
+<li>Unit Converter - Yesterday</li>
+<li>Word Counter - Monday</li>
+</ul>
+</section>
+
+</main>
+
+<hr>
+
+<footer>
+<h3>PDfly</h3>
+<p>PDF TOOLS</p>
+<p>Useful tools, without the clutter. Let your PDFs fly.</p>
+<p>About - Privacy - Feedback</p>
+<p>Copyright PDfly PDF Tools</p>
+</footer>
+
 <script>
-const slides=[
-{img:"https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1200&q=80",cap:"Bamboo Forest"},
-{img:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200&q=80",cap:"Temple in Forest"},
-{img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80",cap:"Mountain Above Clouds"},
-{img:"https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=1200&q=80",cap:"Torii Gate in Forest"},
-{img:"https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=1200&q=80",cap:"Forest Path"}];
-let si=0,playing=true,timer=setInterval(nextSlide,5000);
-function renderSlide(){document.getElementById('midImg').src=slides[si].img;document.getElementById('bgImg').src=slides[si].img;document.getElementById('cap').textContent=slides[si].cap+" • Real Photo • Forest";document.getElementById('dots').innerHTML=slides.map((_,i)=>`<button class="dot ${i===si?'on':''}" onclick="goSlide(${i})"></button>`).join('')}
-function goSlide(i){si=i;renderSlide()}function nextSlide(){si=(si+1)%slides.length;renderSlide()}function prevSlide(){si=(si-1+slides.length)%slides.length;renderSlide()}
-function togglePlay(){playing=!playing;document.getElementById('playBtn').textContent=playing?'⏸ Pause':'▶ Play';if(playing)timer=setInterval(nextSlide,5000);else clearInterval(timer)}
-renderSlide();
-const tools=[
-{n:"Merge PDF",c:"PDF",d:"Combine multiple PDFs into one",img:slides[0].img,when:"College assignments, office docs",ex:"Merge 3 PDFs into 1",steps:["Upload PDFs","Arrange order","Click Merge & Download"]},
-{n:"Compress PDF",c:"PDF",d:"Make your PDF files smaller",img:slides[1].img,when:"WhatsApp / Email / Forms",ex:"Compress 5MB to 500KB",steps:["Upload PDF","Choose size","Download compressed"]},
-{n:"PDF to Word",c:"PDF",d:"Turn PDFs into editable documents",img:slides[2].img,when:"Edit a PDF",ex:"PDF resume to Word",steps:["Upload PDF","Convert","Edit in Word"]},
-{n:"Image Resizer",c:"Images",d:"Resize images in a few clicks",img:slides[3].img,when:"Profile photo, form photo",ex:"Resize to 200x200",steps:["Upload image","Set size","Download"]},
-{n:"QR Code Generator",c:"Images",d:"Create QR from any link",img:slides[4].img,when:"Share link / menu / payment",ex:"Link to QR",steps:["Paste link","Generate","Download QR"]},
-{n:"Word Counter",c:"Text",d:"Count words, characters, lines",img:slides[0].img,when:"Essays, assignments",ex:"Count 500 words",steps:["Paste text","See count","Copy result"]},
-{n:"Unit Converter",c:"Converters",d:"Convert length, weight & more",img:slides[1].img,when:"Maths, shopping, travel",ex:"5 km to miles",steps:["Pick unit","Enter value","See result"]},
-{n:"Percentage Calculator",c:"Calculators",d:"Work out percentages instantly",img:slides[2].img,when:"Discount, marks, GST",ex:"20% off 999",steps:["Enter numbers","Calculate","Copy"]},
-{n:"Color Picker",c:"Images",d:"Pick and copy any color",img:slides[3].img,when:"Design, posters",ex:"Pick brand color",steps:["Pick color","Copy HEX","Use anywhere"]},
-{n:"Voice Search",c:"PDF",d:"Say a tool name to open it",img:slides[4].img,when:"Hands-free",ex:"Say Merge PDF",steps:["Tap mic","Say tool","It opens"]},
+var slides = [
+  {img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1000&q=80", cap: "Forest - Real Photo"},
+  {img: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1000&q=80", cap: "Bamboo Forest - Real Photo"},
+  {img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1000&q=80", cap: "Mountain - Real Photo"},
+  {img: "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=1000&q=80", cap: "Temple - Real Photo"},
+  {img: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=1000&q=80", cap: "Forest Path - Real Photo"}
 ];
-let cat='All';const cats=['All','PDF','Images','Text','Calculators','Converters'];
-function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
-function setCat(c){cat=c;renderCats();renderTools()}
-function renderTools(){let q=(document.getElementById('search').value||'').toLowerCase();let list=tools.filter(t=>(cat==='All'||t.c===cat)&&t.n.toLowerCase().includes(q));document.getElementById('grid').innerHTML=list.map((t,i)=>`<div class="card" onclick="openTool('${t.n}')"><b>${t.n}</b><small>${t.d}</small><small>📂 ${t.c} • Click to see how to use →</small></div>`).join('')||'No tools found.'}
-function setSearch(v){document.getElementById('search').value=v;renderTools();document.getElementById('tools').scrollIntoView({behavior:'smooth'})}
-function filterTools(){renderTools()}
-renderCats();renderTools();
-function renderHow(){document.getElementById('howList').innerHTML=tools.map((t,idx)=>`<div class="how-card"><img src="${t.img}"><div class="how-body"><h3>${t.n}</h3><p><b>What:</b> ${t.d}<br><b>When:</b> ${t.when}<br><b>Example:</b> ${t.ex}</p><div class="steps" id="steps-${idx}">${t.steps.map((s,i)=>`<div class="step" id="s-${idx}-${i}"><b>Step ${i+1}</b><br>${s}</div>`).join('')}</div><br><button class="btn orange" onclick="playDemo(${idx})">▶ Play Demo</button> <button class="btn ghost" onclick="openTool('${t.n}')">How to Use →</button></div></div>`).join('')}
-renderHow();
-function playDemo(idx){let i=0;let iv=setInterval(()=>{document.querySelectorAll(`#steps-${idx} .step`).forEach(e=>e.classList.remove('hl'));let el=document.getElementById(`s-${idx}-${i}`);if(el)el.classList.add('hl');speak(`Step ${i+1}: ${tools[idx].steps[i]}`);i++;if(i>=3){clearInterval(iv);showToast('Demo finished for '+tools[idx].n)}},1200)}
-function openTool(name){let t=tools.find(x=>x.n===name);document.getElementById('mTitle').textContent=t.n;document.getElementById('mImg').src=t.img;document.getElementById('mDesc').innerHTML=`<b>What:</b> ${t.d}<br><b>When:</b> ${t.when}<br><b>Example:</b> ${t.ex}`;document.getElementById('mSteps').innerHTML=t.steps.map((s,i)=>`<p><b>Step ${i+1}:</b> ${s}</p>`).join('');document.getElementById('toolModal').classList.add('open');speak('Opening '+name)}
-function closeTool(){document.getElementById('toolModal').classList.remove('open')}
-let voiceOn=true;
-function speak(text){if(!voiceOn)return;try{let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.95;u.pitch=1.05;let vs=speechSynthesis.getVoices();let f=vs.find(v=>/female|samantha|zira|google us english/i.test(v.name))||vs.find(v=>v.lang==='en-US')||vs[0];if(f)u.voice=f;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function testVoice(){speak('Hello, welcome to PDfly. Let your PDFs fly.')}
-function toggleVoice(){voiceOn=!voiceOn;document.getElementById('voiceToggle').textContent='Voice: '+(voiceOn?'ON':'OFF');showToast('Voice '+(voiceOn?'ON':'OFF'))}
-function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showToast('Voice not supported, try Chrome');return}let r=new SR();r.lang='en-US';document.getElementById('micBtn').classList.add('listening');document.getElementById('transcript').textContent='Listening...';r.onresult=e=>{let txt=e.results[0][0].transcript;document.getElementById('transcript').textContent='You said: '+txt;let found=tools.find(t=>txt.toLowerCase().includes(t.n.toLowerCase().split(' ')[0].toLowerCase()));if(found)openTool(found.n);else{setSearch(txt);showToast('Showing results for '+txt)}};r.onend=()=>document.getElementById('micBtn').classList.remove('listening');r.start()}
-const quotes=[
-["Fall seven times and stand up eight.","Japanese Proverb • Japan"],
-["The only way to do great work is to love what you do.","Steve Jobs • USA"],
-["Be the change that you wish to see in the world.","Mahatma Gandhi • India"],
-["Whatever it is you're seeking won't come in the form you're expecting.","Haruki Murakami • Japan"],
-["It always seems impossible until it's done.","Nelson Mandela • South Africa"],
-["A journey of a thousand miles begins with a single step.","Lao Tzu • China"],
-["In the middle of difficulty lies opportunity.","Albert Einstein • Germany"],
-["Success is not final, failure is not fatal: it is the courage to continue that counts.","Winston Churchill • UK"]];
-let qi=0;function renderQ(){document.getElementById('qText').textContent='“'+quotes[qi][0]+'”';document.getElementById('qAuthor').textContent='— '+quotes[qi][1]}
-function nextQuote(){qi=(qi+1)%quotes.length;renderQ()}function prevQuote(){qi=(qi-1+quotes.length)%quotes.length;renderQ()}function shuffleQuote(){qi=Math.floor(Math.random()*quotes.length);renderQ()}function speakQuote(){speak(quotes[qi][0]+' by '+quotes[qi][1])}
-setInterval(nextQuote,7000);renderQ();
-function greeting(){let h=new Date().getHours();if(h<12)return'Good Morning';if(h<17)return'Good Afternoon';if(h<21)return'Good Evening';return'Good Night'}
-function updateGreet(){let n=localStorage.getItem('pdfly_name')||'Friend';document.getElementById('greet').innerHTML=`${greeting()}, ${n} 👋<small>Welcome to PDfly — Let your PDFs fly.</small>`}
-function saveName(){let v=document.getElementById('nameInput').value.trim();if(v)localStorage.setItem('pdfly_name',v);closeModal();updateGreet();speak(`${greeting()} ${v||'Friend'}, welcome to PDfly`)}
-function closeModal(){document.getElementById('nameModal').classList.remove('open')}
-function changeName(){document.getElementById('nameModal').classList.add('open')}
-window.onload=()=>{updateGreet();if(!localStorage.getItem('pdfly_name')){setTimeout(()=>document.getElementById('nameModal').classList.add('open'),600);setTimeout(()=>speak('Welcome to PDfly. What is your name?'),800)}else{setTimeout(()=>speak(`${greeting()} ${localStorage.getItem('pdfly_name')}, welcome to PDfly`),500)}}
-function showToast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('search').focus()}})
-</script></body></html>
+var si = 0;
+var playing = true;
+var timer = setInterval(nextSlide, 5000);
+function showSlide(){
+  document.getElementById("middleImg").src = slides[si].img;
+  document.getElementById("caption").textContent = slides[si].cap;
+}
+function nextSlide(){ si = (si + 1) % slides.length; showSlide(); }
+function prevSlide(){ si = (si - 1 + slides.length) % slides.length; showSlide(); }
+function togglePlay(){
+  playing = !playing;
+  document.getElementById("playBtn").textContent = playing ? "Pause" : "Play";
+  if(playing){ timer = setInterval(nextSlide, 5000); } else { clearInterval(timer); }
+}
+
+var tools = [
+  {n: "Merge PDF", d: "Combine multiple PDFs into one", ex: "Merge 3 PDFs into 1", steps: ["Upload PDFs", "Arrange order", "Click Merge and Download"]},
+  {n: "Compress PDF", d: "Make your PDF smaller", ex: "Compress 5MB to 500KB", steps: ["Upload PDF", "Choose size", "Download compressed"]},
+  {n: "PDF to Word", d: "Turn PDF into editable Word", ex: "PDF resume to Word", steps: ["Upload PDF", "Convert", "Edit in Word"]},
+  {n: "Image Resizer", d: "Resize images in a few clicks", ex: "Resize to 200x200", steps: ["Upload image", "Set size", "Download"]},
+  {n: "QR Code Generator", d: "Create QR from any link", ex: "Link to QR", steps: ["Paste link", "Generate", "Download QR"]},
+  {n: "Word Counter", d: "Count words, characters, lines", ex: "Count 500 words", steps: ["Paste text", "See count", "Copy result"]},
+  {n: "Unit Converter", d: "Convert length, weight and more", ex: "5 km to miles", steps: ["Pick unit", "Enter value", "See result"]},
+  {n: "Percentage Calculator", d: "Work out percentages instantly", ex: "20 percent off 999", steps: ["Enter numbers", "Calculate", "Copy"]},
+  {n: "Color Picker", d: "Pick and copy any color", ex: "Pick brand color", steps: ["Pick color", "Copy HEX", "Use anywhere"]},
+  {n: "Voice Search", d: "Say a tool name to open it", ex: "Say Merge PDF", steps: ["Tap mic", "Say tool", "It opens"]}
+];
+
+function renderTools(){
+  var q = document.getElementById("search").value.toLowerCase();
+  var list = document.getElementById("toolList");
+  list.innerHTML = "";
+  tools.forEach(function(t){
+    if(t.n.toLowerCase().indexOf(q) !== -1){
+      var li = document.createElement("li");
+      li.innerHTML = "<b>" + t.n + "</b> - " + t.d + " - Example: " + t.ex + " - <button onclick=\"alert('Opening " + t.n + "')\">Open</button>";
+      list.appendChild(li);
+    }
+  });
+  var how = document.getElementById("howList");
+  how.innerHTML = "";
+  tools.forEach(function(t, idx){
+    var div = document.createElement("div");
+    div.innerHTML = "<h3>" + t.n + "</h3><p>What: " + t.d + "</p><p>Example: " + t.ex + "</p><img src='" + slides[idx % slides.length].img + "' width='300' alt='" + t.n + "'><ol><li>" + t.steps[0] + "</li><li>" + t.steps[1] + "</li><li>" + t.steps[2] + "</li></ol><button onclick=\"playDemo(" + idx + ")\">Play Demo</button><hr>";
+    how.appendChild(div);
+  });
+}
+renderTools();
+
+function playDemo(idx){
+  var s = tools[idx].steps;
+  speak("Step 1: " + s[0]);
+  setTimeout(function(){ speak("Step 2: " + s[1]); }, 1500);
+  setTimeout(function(){ speak("Step 3: " + s[2]); }, 3000);
+  alert("Demo for " + tools[idx].n + " - Step 1: " + s[0] + " - Step 2: " + s[1] + " - Step 3: " + s[2]);
+}
+
+var quotes = [
+  ["Fall seven times and stand up eight.", "Japanese Proverb - Japan"],
+  ["The only way to do great work is to love what you do.", "Steve Jobs - USA"],
+  ["Be the change that you wish to see in the world.", "Mahatma Gandhi - India"],
+  ["Whatever it is you are seeking will not come in the form you are expecting.", "Haruki Murakami - Japan"],
+  ["It always seems impossible until it is done.", "Nelson Mandela - South Africa"],
+  ["A journey of a thousand miles begins with a single step.", "Lao Tzu - China"],
+  ["In the middle of difficulty lies opportunity.", "Albert Einstein - Germany"],
+  ["Success is not final, failure is not fatal: it is the courage to continue that counts.", "Winston Churchill - UK"]
+];
+var qi = 0;
+function showQuote(){
+  document.getElementById("quoteText").textContent = quotes[qi][0];
+  document.getElementById("quoteAuthor").textContent = quotes[qi][1];
+}
+function nextQuote(){ qi = (qi + 1) % quotes.length; showQuote(); }
+function prevQuote(){ qi = (qi - 1 + quotes.length) % quotes.length; showQuote(); }
+function shuffleQuote(){ qi = Math.floor(Math.random() * quotes.length); showQuote(); }
+function speakQuote(){ speak(quotes[qi][0] + " by " + quotes[qi][1]); }
+setInterval(nextQuote, 7000);
+
+var voiceOn = true;
+function speak(text){
+  if(!voiceOn) return;
+  try {
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.95;
+    u.pitch = 1.05;
+    var vs = speechSynthesis.getVoices();
+    var f = vs.find(function(v){ return /female|samantha|zira|google us english/i.test(v.name); }) || vs.find(function(v){ return v.lang === "en-US"; }) || vs[0];
+    if(f) u.voice = f;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+function testVoice(){ speak("Hello, welcome to PDfly. Let your PDFs fly."); }
+function toggleVoice(){
+  voiceOn = !voiceOn;
+  document.getElementById("voiceBtn").textContent = "Voice: " + (voiceOn ? "ON" : "OFF");
+}
+function startVoice(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ document.getElementById("transcript").textContent = "Voice not supported, try Chrome"; return; }
+  var r = new SR();
+  r.lang = "en-US";
+  document.getElementById("transcript").textContent = "Listening...";
+  r.onresult = function(e){
+    var txt = e.results[0][0].transcript;
+    document.getElementById("transcript").textContent = "You said: " + txt;
+    document.getElementById("search").value = txt;
+    renderTools();
+  };
+  r.start();
+}
+
+function getGreeting(){
+  var h = new Date().getHours();
+  if(h < 12) return "Good Morning";
+  if(h < 17) return "Good Afternoon";
+  if(h < 21) return "Good Evening";
+  return "Good Night";
+}
+function saveName(e){
+  e.preventDefault();
+  var n = document.getElementById("nameInput").value.trim() || "Friend";
+  document.getElementById("greet").textContent = getGreeting() + ", " + n + "! Welcome to PDfly.";
+  speak(getGreeting() + " " + n + ", welcome to PDfly");
+}
+</script>
+
+</body>
+</html>
