@@ -3,120 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Papertrail — Your PDF library</title>
-    <meta name="description" content="A calm, focused home for every PDF you need." />
+    <title>Daylight — Everyday tools, made simple</title>
+    <meta name="description" content="Useful everyday tools for PDFs, images, text, calculations, and more." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#" aria-label="Papertrail home">
-          <span class="brand-mark">P</span>
-          <span>papertrail</span>
-        </a>
+    <header class="site-header">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>daylight</span></a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="active" href="#tools">All tools</a><a href="#recent">Recent</a><a href="#favorites">Favorites</a>
+      </nav>
+      <div class="header-actions"><button class="theme-button" id="themeButton" aria-label="Toggle dark mode">☼</button><button class="menu-button" aria-label="Open menu">☰</button></div>
+    </header>
 
-        <nav class="main-nav" aria-label="Main navigation">
-          <a class="nav-link active" href="#library"><span class="nav-icon">▦</span>Library</a>
-          <a class="nav-link" href="#recent"><span class="nav-icon">◷</span>Recent</a>
-          <a class="nav-link" href="#favorites"><span class="nav-icon">♡</span>Favorites</a>
-        </nav>
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <p class="eyebrow">YOUR EVERYDAY TOOLKIT</p>
+        <h1>Small tools.<br /><em>Big time saved.</em></h1>
+        <p class="hero-copy">Simple, focused utilities for the things you do every day.</p>
+        <label class="tool-search"><span>⌕</span><input id="toolSearch" type="search" placeholder="What do you need to do?" aria-label="Search tools" /><kbd>⌘ K</kbd></label>
+        <div class="quick-links"><span>Popular:</span><button data-search="Merge PDF">Merge PDF</button><button data-search="QR Code Generator">QR code</button><button data-search="Unit Converter">Unit converter</button></div>
+      </section>
 
-        <div class="sidebar-section">
-          <p class="eyebrow">Collections</p>
-          <a class="collection-link" href="#work"><span class="dot dot-blue"></span>Work</a>
-          <a class="collection-link" href="#learning"><span class="dot dot-yellow"></span>Learning</a>
-          <a class="collection-link" href="#personal"><span class="dot dot-coral"></span>Personal</a>
-          <button class="add-collection" type="button">+ Add collection</button>
+      <section class="tool-area" id="tools">
+        <div class="section-top"><div><p class="eyebrow">EXPLORE</p><h2>Tools for every little task</h2></div><span class="tool-count" id="toolCount">18 tools</span></div>
+        <div class="categories" aria-label="Tool categories">
+          <button class="category active" data-category="all"><span>✦</span>All tools</button>
+          <button class="category" data-category="PDF"><span>▤</span>PDF</button>
+          <button class="category" data-category="Images"><span>▧</span>Images</button>
+          <button class="category" data-category="Text"><span>≡</span>Text</button>
+          <button class="category" data-category="Calculators"><span>＋</span>Calculators</button>
+          <button class="category" data-category="Converters"><span>↔</span>Converters</button>
         </div>
-
-        <div class="sidebar-footer">
-          <div class="storage-label"><span>Storage</span><strong>2.4 GB / 10 GB</strong></div>
-          <div class="progress-track"><span></span></div>
-          <button class="upgrade-button" type="button">Upgrade storage <span>↗</span></button>
-          <div class="profile">
-            <div class="avatar">AK</div>
-            <div><strong>Alex Kim</strong><small>Free plan</small></div>
-            <button class="more-button" aria-label="Profile options">•••</button>
-          </div>
+        <div class="tool-grid" id="toolGrid">
+          <button class="tool-card featured" data-name="Merge PDF" data-category="PDF"><span class="tool-icon coral">▤</span><span class="tool-copy"><strong>Merge PDF</strong><small>Combine multiple files into one</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="Compress PDF" data-category="PDF"><span class="tool-icon violet">⌁</span><span class="tool-copy"><strong>Compress PDF</strong><small>Make your PDF files smaller</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="PDF to Word" data-category="PDF"><span class="tool-icon blue">▣</span><span class="tool-copy"><strong>PDF to Word</strong><small>Turn PDFs into editable documents</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="Image Resizer" data-category="Images"><span class="tool-icon yellow">◫</span><span class="tool-copy"><strong>Image Resizer</strong><small>Resize images in a few clicks</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="QR Code Generator" data-category="Images"><span class="tool-icon green">▦</span><span class="tool-copy"><strong>QR Code Generator</strong><small>Create a QR code from any link</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="Word Counter" data-category="Text"><span class="tool-icon lilac">Aa</span><span class="tool-copy"><strong>Word Counter</strong><small>Count words, characters, and lines</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="Unit Converter" data-category="Converters"><span class="tool-icon orange">↔</span><span class="tool-copy"><strong>Unit Converter</strong><small>Convert length, weight, and more</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="Percentage Calculator" data-category="Calculators"><span class="tool-icon pink">%</span><span class="tool-copy"><strong>Percentage Calculator</strong><small>Work out percentages instantly</small></span><span class="arrow">↗</span></button>
+          <button class="tool-card" data-name="Color Picker" data-category="Images"><span class="tool-icon mint">◉</span><span class="tool-copy"><strong>Color Picker</strong><small>Pick and copy any color</small></span><span class="arrow">↗</span></button>
         </div>
-      </aside>
+        <div class="empty-state" id="emptyState" hidden>No tools match your search.</div>
+      </section>
 
-      <main class="content" id="library">
-        <header class="topbar">
-          <div class="mobile-brand"><span class="brand-mark">P</span> papertrail</div>
-          <label class="search-box">
-            <span>⌕</span>
-            <input id="searchInput" type="search" placeholder="Search your library..." aria-label="Search your library" />
-            <kbd>⌘ K</kbd>
-          </label>
-          <button class="icon-button notification-button" aria-label="Notifications">♢<span></span></button>
-          <button class="upload-button" id="uploadButton"><span>+</span> Upload PDF</button>
-          <input id="fileInput" type="file" accept="application/pdf" hidden />
-        </header>
-
-        <section class="hero">
-          <div>
-            <p class="eyebrow">Tuesday, November 18, 2026</p>
-            <h1>Good morning, Alex <span>✦</span></h1>
-            <p class="hero-copy">Everything you need, right where you left it.</p>
-          </div>
-          <div class="hero-stat"><strong id="pdfCount">24</strong><span>PDFs in your library</span></div>
-        </section>
-
-        <section class="toolbar" aria-label="Library filters">
-          <div class="filter-tabs">
-            <button class="filter-tab active" data-filter="all">All files <span>24</span></button>
-            <button class="filter-tab" data-filter="recent">Recently viewed</button>
-            <button class="filter-tab" data-filter="shared">Shared with me</button>
-          </div>
-          <div class="view-actions">
-            <button class="sort-button" id="sortButton">Recently added <span>⌄</span></button>
-            <button class="view-button active" aria-label="Grid view">⊞</button>
-            <button class="view-button" aria-label="List view">☷</button>
-          </div>
-        </section>
-
-        <section class="file-section">
-          <div class="section-heading"><h2>All files</h2><span id="resultCount">6 shown</span></div>
-          <div class="file-grid" id="fileGrid">
-            <article class="file-card featured" data-name="Q4 2026 Brand Guidelines" data-category="work" data-recent="true">
-              <div class="file-preview preview-orange"><span class="preview-label">BRAND<br />GUIDELINES</span><strong>Q4<br /><em>2026</em></strong><small>STUDIO NORTH</small></div>
-              <div class="file-info"><div><h3>Q4 2026 Brand Guidelines</h3><p>PDF · 12.8 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
-              <div class="file-meta"><span>Opened 2 hours ago</span><span class="file-tag tag-work">Work</span></div>
-            </article>
-            <article class="file-card" data-name="Product Roadmap — H2 2026" data-category="work" data-recent="true">
-              <div class="file-preview preview-navy"><span class="preview-label">PRODUCT<br />ROADMAP</span><strong>H2<br /><em>2026</em></strong><small>INTERNAL PLANNING</small></div>
-              <div class="file-info"><div><h3>Product Roadmap — H2 2026</h3><p>PDF · 4.2 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
-              <div class="file-meta"><span>Opened yesterday</span><span class="file-tag tag-work">Work</span></div>
-            </article>
-            <article class="file-card" data-name="The Creative Act" data-category="learning" data-recent="false">
-              <div class="file-preview preview-lilac"><span class="preview-label">THE<br />CREATIVE</span><strong>ACT</strong><small>RICK RUBIN</small></div>
-              <div class="file-info"><div><h3>The Creative Act</h3><p>PDF · 8.6 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
-              <div class="file-meta"><span>Added Nov 12, 2026</span><span class="file-tag tag-learning">Learning</span></div>
-            </article>
-            <article class="file-card" data-name="Apartment Lease Agreement" data-category="personal" data-recent="false">
-              <div class="file-preview preview-cream"><span class="preview-label">RESIDENTIAL<br />LEASE</span><strong>LEASE<br /><em>AGREEMENT</em></strong><small>2026 — 2027</small></div>
-              <div class="file-info"><div><h3>Apartment Lease Agreement</h3><p>PDF · 1.1 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
-              <div class="file-meta"><span>Added Nov 08, 2026</span><span class="file-tag tag-personal">Personal</span></div>
-            </article>
-            <article class="file-card" data-name="Photography Basics" data-category="learning" data-recent="false">
-              <div class="file-preview preview-green"><span class="preview-label">A FIELD GUIDE TO</span><strong>PHOTO<br />GRAPHY</strong><small>EDITION 04</small></div>
-              <div class="file-info"><div><h3>Photography Basics</h3><p>PDF · 16.4 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
-              <div class="file-meta"><span>Added Nov 04, 2026</span><span class="file-tag tag-learning">Learning</span></div>
-            </article>
-            <article class="file-card" data-name="2025 Tax Documents" data-category="personal" data-recent="false">
-              <div class="file-preview preview-blue"><span class="preview-label">TAX DOCUMENTS</span><strong>2025<br /><em>RECORDS</em></strong><small>PERSONAL ARCHIVE</small></div>
-              <div class="file-info"><div><h3>2025 Tax Documents</h3><p>PDF · 3.8 MB</p></div><button class="favorite" aria-label="Add to favorites">♡</button></div>
-              <div class="file-meta"><span>Added Oct 31, 2026</span><span class="file-tag tag-personal">Personal</span></div>
-            </article>
-          </div>
-          <div class="empty-state" id="emptyState" hidden>No PDFs match your search.</div>
-        </section>
-      </main>
-    </div>
+      <section class="recent-section" id="recent">
+        <div class="section-top"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently used</h2></div><a href="#tools">View all <span>→</span></a></div>
+        <div class="recent-list"><button class="recent-card" data-tool="Merge PDF"><span class="recent-icon coral">▤</span><span><strong>Merge PDF</strong><small>Used 2 hours ago</small></span><span>↗</span></button><button class="recent-card" data-tool="Unit Converter"><span class="recent-icon orange">↔</span><span><strong>Unit Converter</strong><small>Used yesterday</small></span><span>↗</span></button><button class="recent-card" data-tool="Word Counter"><span class="recent-icon lilac">Aa</span><span><strong>Word Counter</strong><small>Used Monday</small></span><span>↗</span></button></div>
+      </section>
+    </main>
+    <footer><a class="brand" href="#"><span class="brand-mark">✦</span><span>daylight</span></a><span>Useful tools, without the clutter.</span><nav><a href="#">About</a><a href="#">Privacy</a><a href="#">Feedback</a></nav></footer>
     <div class="toast" id="toast" role="status"></div>
     <script src="app.js"></script>
   </body>

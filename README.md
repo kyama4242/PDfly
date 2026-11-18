@@ -1,12 +1,12 @@
-# Papertrail PDF Library
+# Daylight Daily Tools
 
-A polished, responsive PDF library interface with:
+A polished, responsive everyday tools dashboard with:
 
-- Search across your documents
-- Recent/shared filtering
-- Work, learning, and personal collections
-- PDF upload interaction
-- Favorites and responsive grid layout
+- Searchable tool catalog
+- PDF, image, text, calculator, and converter categories
+- Recently used tools
+- Keyboard shortcut (`Cmd/Ctrl + K`) search
+- Light and dark themes
 
 Open `index.html` directly in a browser to preview the site. No build step is required.
 A PDF viewer and library website

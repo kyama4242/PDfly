@@ -1,63 +1,58 @@
-const cards = [...document.querySelectorAll(".file-card")];
-const searchInput = document.querySelector("#searchInput");
+const cards = [...document.querySelectorAll(".tool-card")];
+const search = document.querySelector("#toolSearch");
 const emptyState = document.querySelector("#emptyState");
-const resultCount = document.querySelector("#resultCount");
+const toolCount = document.querySelector("#toolCount");
 const toast = document.querySelector("#toast");
-let activeFilter = "all";
+let activeCategory = "all";
 
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
-  window.clearTimeout(showToast.timeout);
-  showToast.timeout = window.setTimeout(() => toast.classList.remove("show"), 2400);
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => toast.classList.remove("show"), 2200);
 }
 
-function updateLibrary() {
-  const query = searchInput.value.trim().toLowerCase();
+function filterTools() {
+  const query = search.value.toLowerCase().trim();
   let visible = 0;
   cards.forEach((card) => {
     const matchesText = card.dataset.name.toLowerCase().includes(query);
-    const matchesFilter = activeFilter === "all" || (activeFilter === "recent" && card.dataset.recent === "true");
-    const matchesCategory = ["work", "learning", "personal"].includes(activeFilter) ? card.dataset.category === activeFilter : true;
-    const shouldShow = matchesText && matchesFilter && matchesCategory;
-    card.hidden = !shouldShow;
-    if (shouldShow) visible += 1;
+    const matchesCategory = activeCategory === "all" || card.dataset.category === activeCategory;
+    const visibleCard = matchesText && matchesCategory;
+    card.hidden = !visibleCard;
+    if (visibleCard) visible += 1;
   });
-  resultCount.textContent = `${visible} shown`;
+  toolCount.textContent = `${visible} tool${visible === 1 ? "" : "s"}`;
   emptyState.hidden = visible !== 0;
 }
 
-document.querySelector("#uploadButton").addEventListener("click", () => document.querySelector("#fileInput").click());
-document.querySelector("#fileInput").addEventListener("change", (event) => {
-  const file = event.target.files[0];
-  if (file) showToast(`${file.name} is ready to add to your library.`);
-});
-searchInput.addEventListener("input", updateLibrary);
-
-document.querySelectorAll(".filter-tab").forEach((tab) => {
-  tab.addEventListener("click", () => {
-    document.querySelector(".filter-tab.active").classList.remove("active");
-    tab.classList.add("active");
-    activeFilter = tab.dataset.filter;
-    updateLibrary();
-  });
-});
-
-document.querySelectorAll(".favorite").forEach((button) => {
+search.addEventListener("input", filterTools);
+document.querySelectorAll(".category").forEach((button) => {
   button.addEventListener("click", () => {
-    button.classList.toggle("selected");
-    button.textContent = button.classList.contains("selected") ? "♥" : "♡";
-    showToast(button.classList.contains("selected") ? "Added to favorites." : "Removed from favorites.");
+    document.querySelector(".category.active").classList.remove("active");
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    filterTools();
   });
 });
-
-document.querySelectorAll(".file-card").forEach((card) => {
-  card.addEventListener("click", (event) => {
-    if (event.target.closest(".favorite")) return;
-    showToast(`Opening ${card.dataset.name}`);
+document.querySelectorAll("[data-search]").forEach((button) => {
+  button.addEventListener("click", () => {
+    search.value = button.dataset.search;
+    filterTools();
+    document.querySelector("#tools").scrollIntoView({ behavior: "smooth" });
   });
 });
-
-document.querySelector(".add-collection").addEventListener("click", () => showToast("Collection creation is coming soon."));
-document.querySelector("#sortButton").addEventListener("click", () => showToast("Files are sorted by recently added."));
-updateLibrary();
+document.querySelectorAll(".tool-card, .recent-card").forEach((card) => {
+  card.addEventListener("click", () => showToast(`${card.dataset.name || card.dataset.tool} is ready to use.`));
+});
+document.querySelector("#themeButton").addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  showToast(document.body.classList.contains("dark") ? "Dark mode on." : "Light mode on.");
+});
+document.addEventListener("keydown", (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    search.focus();
+  }
+});
+filterTools();
