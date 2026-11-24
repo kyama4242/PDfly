@@ -21,7 +21,7 @@ The site uses relative paths for styles, scripts, images, and the favicon so ass
 
 ## UI preview
 
-`[Add a screenshot of the PDfly dashboard here]`
+![PDFly Dashboard Preview](assets/preview.png)
 
 ## Folder structure
 
