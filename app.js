@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search, Mic, MicOff, Play, Pause, ChevronLeft, ChevronRight, Volume2, VolumeX, Sun, Moon, Sunset, Sparkles, Leaf, X, ArrowUpRight, Clock, MapPin, Camera, Heart, MessageCircle, CloudSun, Check, Wand2, FileText, Image as ImageIcon, QrCode, Type, Ruler, Percent, Palette, AudioLines } from "lucide-react";
-import img0 from "container:///mnt/data/src/assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg";
-import img1 from "container:///mnt/data/src/assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg";
-import img2 from "container:///mnt/data/src/assets/5924fcc6c9454297-image_search_2_real_photo_mount_fuji_forest_japan.jpg";
-import img3 from "container:///mnt/data/src/assets/b8d9d71a482d72a0-image_search_3_real_photo_japanese_torii_temple_forest.jpg";
-import img4 from "container:///mnt/data/src/assets/6d8a3667f8339dc3-image_search_4_real_photo_bamboo_grove_kyoto_japan_path.png";
-import pdflyLogo from "container:///mnt/data/src/assets/e4109924528b88cb-image_20261118_194657.webp";
+import img0 from "./assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg";
+import img1 from "./assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg";
+import img2 from "./assets/5924fcc6c9454297-image_search_2_real_photo_mount_fuji_forest_japan.jpg";
+import img3 from "./assets/b8d9d71a482d72a0-image_search_3_real_photo_japanese_torii_temple_forest.jpg";
+import img4 from "./assets/6d8a3667f8339dc3-image_search_4_real_photo_bamboo_grove_kyoto_japan_path.png";
+import pdflyLogo from "./assets/e4109924528b88cb-image_20261118_194657.webp";
 
 type Tool = { name:string; desc:string; category:string; icon:React.ReactNode; color:string; steps:[string,string,string]; purpose:string; when:string; example:string; image:number };
 type Quote = { text:string; author:string; country:string; region:"Asia"|"Europe"|"Americas"|"Africa"; source:string };
