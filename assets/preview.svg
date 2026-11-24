@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#7568F5"/>
+      <stop offset="1" stop-color="#A45FF2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="16" flood-color="#25234A" flood-opacity=".08"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="900" rx="28" fill="#F7F8FC"/>
+  <rect x="0.5" y="0.5" width="1439" height="899" rx="27.5" stroke="#E8EAF2"/>
+  <rect x="1" y="1" width="1438" height="78" rx="27" fill="#FFFFFF"/>
+  <path d="M1 52h1438v27H1z" fill="#FFFFFF"/>
+  <path d="M1 78.5h1438" stroke="#EAECF2"/>
+  <rect x="34" y="21" width="38" height="38" rx="12" fill="url(#accent)"/>
+  <path d="M45 31h9.5a8.5 8.5 0 0 1 0 17H45V31Z" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M45 39.5h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="84" y="48" fill="#202238" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="700">PDFly</text>
+  <rect x="416" y="19" width="496" height="42" rx="12" fill="#F5F6FA" stroke="#EAECF2"/>
+  <circle cx="438" cy="39" r="7" stroke="#898DA2" stroke-width="1.8"/>
+  <path d="m443 44 5 5" stroke="#898DA2" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="461" y="44" fill="#9699AA" font-family="Inter,Arial,sans-serif" font-size="13">Search tools...</text>
+  <rect x="863" y="29" width="29" height="22" rx="6" fill="#FFFFFF" stroke="#E4E6EE"/>
+  <text x="871" y="44" fill="#777B8F" font-family="Inter,Arial,sans-serif" font-size="11">⌘ K</text>
+  <circle cx="1336" cy="40" r="17" fill="#F4F2FF"/>
+  <path d="M1336 30v10l6 4" stroke="#7568F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1385" cy="40" r="18" fill="#E7E4FF"/>
+  <text x="1378" y="45" fill="#6458D9" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700">K</text>
+  <rect x="28" y="108" width="224" height="754" rx="18" fill="#FFFFFF" stroke="#EAECF2"/>
+  <text x="52" y="147" fill="#9A9DAE" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.3">WORKSPACE</text>
+  <rect x="42" y="165" width="196" height="46" rx="11" fill="#F1EFFF"/>
+  <rect x="57" y="179" width="17" height="17" rx="4" stroke="#6F62E8" stroke-width="1.8"/>
+  <path d="M61 184h9M61 189h9" stroke="#6F62E8" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="87" y="194" fill="#5E53D2" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600">All tools</text>
+  <circle cx="213" cy="188" r="11" fill="#7568F5"/>
+  <text x="210" y="192" fill="white" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700">8</text>
+  <rect x="57" y="235" width="17" height="17" rx="4" stroke="#85899D" stroke-width="1.7"/>
+  <path d="M61 240h9M61 245h9" stroke="#85899D" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="87" y="249" fill="#606478" font-family="Inter,Arial,sans-serif" font-size="14">Recently used</text>
+  <text x="52" y="302" fill="#9A9DAE" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.3">CATEGORIES</text>
+  <rect x="57" y="327" width="18" height="18" rx="5" fill="#FFF0ED"/>
+  <path d="M63 331h6l3 3v7h-9v-10Z" stroke="#EF795F" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="87" y="342" fill="#606478" font-family="Inter,Arial,sans-serif" font-size="14">PDF tools</text>
+  <rect x="57" y="372" width="18" height="18" rx="5" fill="#EAF8F1"/>
+  <path d="M62 378h8v7h-8zM64 376h4" stroke="#46A879" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="87" y="387" fill="#606478" font-family="Inter,Arial,sans-serif" font-size="14">Images</text>
+  <rect x="57" y="417" width="18" height="18" rx="5" fill="#FFF6E5"/>
+  <path d="M62 421h8v10h-8zM64 424h4M64 427h4" stroke="#D89A2E" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="87" y="432" fill="#606478" font-family="Inter,Arial,sans-serif" font-size="14">Text &amp; files</text>
+  <rect x="57" y="462" width="18" height="18" rx="5" fill="#EDF3FF"/>
+  <path d="M62 471h8M66 467v8" stroke="#5787DD" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="87" y="477" fill="#606478" font-family="Inter,Arial,sans-serif" font-size="14">Calculators</text>
+  <path d="M52 814h176" stroke="#ECEEF4"/>
+  <circle cx="66" cy="839" r="9" fill="#F1EFFF"/>
+  <path d="M66 834v5l3 2" stroke="#7568F5" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="87" y="843" fill="#777B8F" font-family="Inter,Arial,sans-serif" font-size="12">Made for your workflow</text>
+  <text x="292" y="144" fill="#85899D" font-family="Inter,Arial,sans-serif" font-size="13">Home  /  All tools</text>
+  <text x="292" y="204" fill="#202238" font-family="Inter,Arial,sans-serif" font-size="35" font-weight="700">Your everyday workspace</text>
+  <text x="292" y="237" fill="#777B8F" font-family="Inter,Arial,sans-serif" font-size="15">Everything you need to work with files, all in one place.</text>
+  <rect x="1230" y="179" width="164" height="46" rx="12" fill="url(#accent)"/>
+  <path d="M1250 202h16m-8-8v16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <text x="1278" y="207" fill="white" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Explore tools</text>
+  <rect x="292" y="270" width="1102" height="126" rx="18" fill="#F0EEFF"/>
+  <circle cx="1315" cy="310" r="82" fill="#E5E0FF"/>
+  <circle cx="1315" cy="310" r="56" fill="#D9D3FF"/>
+  <path d="M1278 341 1314 286l40 55h-76Z" fill="#8D80F1" opacity=".55"/>
+  <text x="326" y="314" fill="#6257D7" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">WELCOME BACK</text>
+  <text x="326" y="349" fill="#29264A" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">What would you like to do today?</text>
+  <text x="326" y="374" fill="#75718F" font-family="Inter,Arial,sans-serif" font-size="13">Pick a tool to get started, or search for exactly what you need.</text>
+  <text x="292" y="449" fill="#202238" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">Popular tools</text>
+  <text x="292" y="472" fill="#85899D" font-family="Inter,Arial,sans-serif" font-size="13">Quick access to your most-used file tools</text>
+  <text x="1340" y="451" fill="#6D61E5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">View all  →</text>
+  <g filter="url(#shadow)">
+    <rect x="292" y="498" width="257" height="151" rx="16" fill="#FFFFFF"/>
+    <rect x="566" y="498" width="257" height="151" rx="16" fill="#FFFFFF"/>
+    <rect x="840" y="498" width="257" height="151" rx="16" fill="#FFFFFF"/>
+    <rect x="1114" y="498" width="280" height="151" rx="16" fill="#FFFFFF"/>
+  </g>
+  <rect x="312" y="518" width="42" height="42" rx="12" fill="#FFF0ED"/>
+  <path d="M325 527h11l7 7v17h-18v-24Z" stroke="#EC7560" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M336 527v8h7M329 540h10M329 545h8" stroke="#EC7560" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="312" y="590" fill="#27293D" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">Merge PDF</text>
+  <text x="312" y="614" fill="#85899D" font-family="Inter,Arial,sans-serif" font-size="12">Combine files into one PDF</text>
+  <path d="m520 592 5 5-5 5" stroke="#A1A4B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="586" y="518" width="42" height="42" rx="12" fill="#EAF8F1"/>
+  <path d="M598 528h18v23h-18zM602 534h10M602 539h10M602 544h7" stroke="#48A77A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="586" y="590" fill="#27293D" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">Compress PDF</text>
+  <text x="586" y="614" fill="#85899D" font-family="Inter,Arial,sans-serif" font-size="12">Reduce file size with ease</text>
+  <path d="m794 592 5 5-5 5" stroke="#A1A4B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="860" y="518" width="42" height="42" rx="12" fill="#EDF3FF"/>
+  <path d="M872 529h18v21h-18zM876 534h10M876 539h7M876 544h9" stroke="#5787DD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="860" y="590" fill="#27293D" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">PDF to Word</text>
+  <text x="860" y="614" fill="#85899D" font-family="Inter,Arial,sans-serif" font-size="12">Convert and keep your layout</text>
+  <path d="m1068 592 5 5-5 5" stroke="#A1A4B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1134" y="518" width="42" height="42" rx="12" fill="#FFF6E5"/>
+  <path d="M1145 530h20v18h-20zM1149 535h12M1149 540h8M1149 544h10" stroke="#D89A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1134" y="590" fill="#27293D" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700">Image to PDF</text>
+  <text x="1134" y="614" fill="#85899D" font-family="Inter,Arial,sans-serif" font-size="12">Turn images into a document</text>
+  <text x="292" y="712" fill="#202238" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="700">Browse by category</text>
+  <text x="292" y="735" fill="#85899D" font-family="Inter,Arial,sans-serif" font-size="13">Find the right tool for every task</text>
+  <rect x="292" y="760" width="257" height="70" rx="14" fill="#FFFFFF" stroke="#ECEEF4"/>
+  <rect x="312" y="775" width="38" height="38" rx="11" fill="#FFF0ED"/>
+  <path d="M322 782h10l6 6v14h-16v-20Z" stroke="#EC7560" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="364" y="790" fill="#303247" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">PDF tools</text>
+  <text x="364" y="808" fill="#9295A5" font-family="Inter,Arial,sans-serif" font-size="11">12 tools</text>
+  <path d="m521 790 5 5-5 5" stroke="#A1A4B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="566" y="760" width="257" height="70" rx="14" fill="#FFFFFF" stroke="#ECEEF4"/>
+  <rect x="586" y="775" width="38" height="38" rx="11" fill="#EAF8F1"/>
+  <path d="M595 784h20v17h-20zM597 798l5-5 4 3 4-5 4 7" stroke="#48A77A" stroke-width="1.5" stroke-linejoin="round"/>
+  <text x="638" y="790" fill="#303247" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Images</text>
+  <text x="638" y="808" fill="#9295A5" font-family="Inter,Arial,sans-serif" font-size="11">8 tools</text>
+  <path d="m795 790 5 5-5 5" stroke="#A1A4B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="840" y="760" width="257" height="70" rx="14" fill="#FFFFFF" stroke="#ECEEF4"/>
+  <rect x="860" y="775" width="38" height="38" rx="11" fill="#FFF6E5"/>
+  <path d="M870 782h18v21h-18zM874 787h10M874 792h10M874 797h7" stroke="#D89A2E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="912" y="790" fill="#303247" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Text &amp; files</text>
+  <text x="912" y="808" fill="#9295A5" font-family="Inter,Arial,sans-serif" font-size="11">6 tools</text>
+  <path d="m1069 790 5 5-5 5" stroke="#A1A4B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1114" y="760" width="280" height="70" rx="14" fill="#FFFFFF" stroke="#ECEEF4"/>
+  <rect x="1134" y="775" width="38" height="38" rx="11" fill="#EDF3FF"/>
+  <path d="M1144 785h18M1153 780v19M1147 799h12" stroke="#5787DD" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="1186" y="790" fill="#303247" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600">Calculators</text>
+  <text x="1186" y="808" fill="#9295A5" font-family="Inter,Arial,sans-serif" font-size="11">5 tools</text>
+  <path d="m1366 790 5 5-5 5" stroke="#A1A4B3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
