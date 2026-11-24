@@ -1,6 +1,8 @@
 # PDfly
 
-PDfly is a polished, responsive everyday tools dashboard for working quickly with PDFs and other common file types.
+**[Launch the live PDFly demo](https://kyama4242.github.io/PDfly/)**
+
+PDfly is a polished, responsive everyday tools dashboard for merging, compressing, converting, and managing PDFs and other common file types.
 
 ## Features
 
