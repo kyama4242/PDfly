@@ -1,12 +1,35 @@
-# Daylight Daily Tools
+# PDfly
 
-A polished, responsive everyday tools dashboard with:
+PDfly is a polished, responsive everyday tools dashboard for working quickly with PDFs and other common file types.
+
+## Features
 
 - Searchable tool catalog
 - PDF, image, text, calculator, and converter categories
 - Recently used tools
-- Keyboard shortcut (`Cmd/Ctrl + K`) search
+- `Cmd/Ctrl + K` keyboard shortcut for instant search
 - Light and dark themes
+- Voice search and spoken tool guidance
 
-Open `index.html` directly in a browser to preview the site. No build step is required.
-A PDF viewer and library website
+## Live demo
+
+[View the live GitHub Pages demo](https://kyama4242.github.io/PDfly/)
+
+## UI preview
+
+`[Add a screenshot of the PDfly dashboard here]`
+
+## Folder structure
+
+```text
+PDfly/
+|-- assets/       # Images and logo used by the site
+|-- app.js        # Interactive React application
+|-- index.html    # Main static page and inline browser scripts
+|-- styles.css    # Shared page styles and font imports
+`-- README.md     # Project overview and usage
+```
+
+## Run locally
+
+Open `index.html` directly in a browser. No build step is required.
