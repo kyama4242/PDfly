@@ -9,4 +9,16 @@ A polished, responsive everyday tools dashboard with:
 - Light and dark themes
 
 Open `index.html` directly in a browser to preview the site. No build step is required.
-A PDF viewer and library website
+
+**Live demo:** [https://kyama4242.github.io/PDfly/](https://kyama4242.github.io/PDfly/)
+
+## Folder structure
+
+```text
+PDfly/
+|-- assets/       # Images and logo used by the site
+|-- app.js        # Interactive React application
+|-- index.html    # Main static page and inline browser scripts
+|-- styles.css    # Shared page styles and font imports
+`-- README.md     # Project overview and usage
+```
