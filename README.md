@@ -21,7 +21,7 @@ The site uses relative paths for styles, scripts, images, and the favicon so ass
 
 ## UI preview
 
-![PDFly Dashboard Preview](assets/preview.png)
+![PDFly Dashboard Preview](./assets/preview.svg)
 
 ## Folder structure
 
