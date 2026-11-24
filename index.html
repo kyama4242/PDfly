@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PDfly - PDF Tools</title>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
@@ -37,18 +38,18 @@
 <section>
 <h2>Images - Forest, Temple, Bamboo, Mountain</h2>
 <p>Middle Image - Main Image:</p>
-<img id="middleImg" src="assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg" alt="Forest" width="600">
+<img id="middleImg" src="./assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg" alt="Forest" width="600">
 <p id="caption">Forest - Real Photo</p>
 <button onclick="prevSlide()">Prev</button>
 <button onclick="nextSlide()">Next</button>
 <button onclick="togglePlay()" id="playBtn">Pause</button>
 
 <h3>Images spread on edges - Landing images:</h3>
-<img src="assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg" alt="Bamboo Forest" width="200">
-<img src="assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg" alt="Temple in Forest" width="200">
-<img src="assets/5924fcc6c9454297-image_search_2_real_photo_mount_fuji_forest_japan.jpg" alt="Mountain" width="200">
-<img src="assets/b8d9d71a482d72a0-image_search_3_real_photo_japanese_torii_temple_forest.jpg" alt="Temple" width="200">
-<img src="assets/6d8a3667f8339dc3-image_search_4_real_photo_bamboo_grove_kyoto_japan_path.png" alt="Forest Path" width="200">
+<img src="./assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg" alt="Bamboo Forest" width="200">
+<img src="./assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg" alt="Temple in Forest" width="200">
+<img src="./assets/5924fcc6c9454297-image_search_2_real_photo_mount_fuji_forest_japan.jpg" alt="Mountain" width="200">
+<img src="./assets/b8d9d71a482d72a0-image_search_3_real_photo_japanese_torii_temple_forest.jpg" alt="Temple" width="200">
+<img src="./assets/6d8a3667f8339dc3-image_search_4_real_photo_bamboo_grove_kyoto_japan_path.png" alt="Forest Path" width="200">
 </section>
 
 <hr>
@@ -122,11 +123,11 @@
 
 <script>
 var slides = [
-  {img: "assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg", cap: "Forest - Real Photo"},
-  {img: "assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg", cap: "Temple in Forest - Real Photo"},
-  {img: "assets/5924fcc6c9454297-image_search_2_real_photo_mount_fuji_forest_japan.jpg", cap: "Mountain - Real Photo"},
-  {img: "assets/b8d9d71a482d72a0-image_search_3_real_photo_japanese_torii_temple_forest.jpg", cap: "Temple - Real Photo"},
-  {img: "assets/6d8a3667f8339dc3-image_search_4_real_photo_bamboo_grove_kyoto_japan_path.png", cap: "Forest Path - Real Photo"}
+  {img: "./assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg", cap: "Forest - Real Photo"},
+  {img: "./assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg", cap: "Bamboo Forest - Real Photo"},
+  {img: "./assets/5924fcc6c9454297-image_search_2_real_photo_mount_fuji_forest_japan.jpg", cap: "Mountain - Real Photo"},
+  {img: "./assets/b8d9d71a482d72a0-image_search_3_real_photo_japanese_torii_temple_forest.jpg", cap: "Temple - Real Photo"},
+  {img: "./assets/6d8a3667f8339dc3-image_search_4_real_photo_bamboo_grove_kyoto_japan_path.png", cap: "Forest Path - Real Photo"}
 ];
 var si = 0;
 var playing = true;
