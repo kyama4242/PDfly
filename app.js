@@ -7,6 +7,17 @@ import img3 from "./assets/b8d9d71a482d72a0-image_search_3_real_photo_japanese_t
 import img4 from "./assets/6d8a3667f8339dc3-image_search_4_real_photo_bamboo_grove_kyoto_japan_path.png";
 import pdflyLogo from "./assets/e4109924528b88cb-image_20261118_194657.webp";
 
+declare const emailjs: {
+  init: (options: { publicKey: string }) => void;
+  sendForm: (serviceId: string, templateId: string, form: HTMLFormElement) => Promise<unknown>;
+};
+
+declare global {
+  interface Window {
+    __pdflyEmailjsInitialized?: boolean;
+  }
+}
+
 type Tool = { name:string; desc:string; category:string; icon:React.ReactNode; color:string; steps:[string,string,string]; purpose:string; when:string; example:string; image:number };
 type Quote = { text:string; author:string; country:string; region:"Asia"|"Europe"|"Americas"|"Africa"; source:string };
 
@@ -127,6 +138,57 @@ export default function App(){
 
   useEffect(()=>{
     document.title = "PDfly - PDF Tools";
+  },[]);
+
+  useEffect(()=>{
+    const form=document.getElementById("contact-form");
+    const feedback=document.getElementById("contact-feedback");
+    if(typeof emailjs==="undefined"){
+      if(feedback){
+        feedback.textContent="The contact form is temporarily unavailable. Please try again later.";
+        feedback.dataset.state="error";
+        feedback.hidden=false;
+      }
+      return;
+    }
+
+    if(!window.__pdflyEmailjsInitialized){
+      emailjs.init({ publicKey: "n8JNvfxHxtgIB2SA1" });
+      window.__pdflyEmailjsInitialized=true;
+    }
+
+    if(!(form instanceof HTMLFormElement) || !feedback || form.dataset.emailjsBound) return;
+    form.dataset.emailjsBound="true";
+
+    const handleSubmit=async function(this:HTMLFormElement,event:SubmitEvent){
+      event.preventDefault();
+      const submitButton=this.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if(!submitButton) return;
+      const originalButtonText=submitButton.textContent;
+      submitButton.disabled=true;
+      submitButton.textContent="Sending...";
+      feedback.hidden=true;
+      feedback.removeAttribute("data-state");
+
+      try{
+        await emailjs.sendForm("service_kyuwyeh", "template_8ez20xc", this);
+        this.reset();
+        feedback.textContent="Your message was sent successfully. Thank you for contacting us.";
+        feedback.dataset.state="success";
+        feedback.hidden=false;
+      }catch(error){
+        console.error("Contact form submission failed:",error);
+        feedback.textContent="Sorry, your message could not be sent. Please try again.";
+        feedback.dataset.state="error";
+        feedback.hidden=false;
+      }finally{
+        submitButton.disabled=false;
+        submitButton.textContent=originalButtonText;
+      }
+    };
+
+    form.addEventListener("submit",handleSubmit);
+    return ()=>form.removeEventListener("submit",handleSubmit);
   },[]);
 
   useEffect(()=>{

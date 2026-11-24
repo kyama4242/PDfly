@@ -25,6 +25,7 @@
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="./assets/e4109924528b88cb-image_20261118_194657.webp">
 <link rel="stylesheet" href="./styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -129,6 +130,26 @@
 </ul>
 </section>
 
+<hr>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>Have a question or feedback? Send us a message.</p>
+<form id="contact-form" class="contact-form">
+<label for="contact-name">Your name</label>
+<input id="contact-name" name="user_name" type="text" autocomplete="name" required>
+
+<label for="contact-email">Your email</label>
+<input id="contact-email" name="user_email" type="email" autocomplete="email" required>
+
+<label for="contact-message">Message</label>
+<textarea id="contact-message" name="message" rows="5" required></textarea>
+
+<button type="submit">Send message</button>
+<p id="contact-feedback" class="contact-feedback" role="status" aria-live="polite" hidden></p>
+</form>
+</section>
+
 </main>
 
 <hr>
@@ -137,11 +158,16 @@
 <h3>PDfly</h3>
 <p>PDF TOOLS</p>
 <p>Useful tools, without the clutter. Let your PDFs fly.</p>
-<p>About - Privacy - Feedback</p>
+<p>About - Privacy - <a href="#contact">Contact</a></p>
 <p>Copyright PDfly PDF Tools</p>
 </footer>
 
 <script>
+if (window.emailjs && !window.__pdflyEmailjsInitialized) {
+  emailjs.init({ publicKey: "n8JNvfxHxtgIB2SA1" });
+  window.__pdflyEmailjsInitialized = true;
+}
+
 var slides = [
   {img: "./assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg", cap: "Forest - Real Photo"},
   {img: "./assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg", cap: "Bamboo Forest - Real Photo"},
@@ -274,6 +300,40 @@ function saveName(e){
   var n = document.getElementById("nameInput").value.trim() || "Friend";
   document.getElementById("greet").textContent = getGreeting() + ", " + n + "! Welcome to PDfly.";
   speak(getGreeting() + " " + n + ", welcome to PDfly");
+}
+
+var contactForm = document.getElementById("contact-form");
+if (contactForm && !contactForm.dataset.emailjsBound) {
+  contactForm.dataset.emailjsBound = "true";
+  contactForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    var submitButton = this.querySelector('button[type="submit"]');
+    var feedback = document.getElementById("contact-feedback");
+    if (!submitButton || !feedback) return;
+
+    var originalButtonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    feedback.hidden = true;
+    feedback.removeAttribute("data-state");
+
+    try {
+      if (!window.emailjs) throw new Error("Email service is unavailable.");
+      await emailjs.sendForm("service_kyuwyeh", "template_8ez20xc", this);
+      this.reset();
+      feedback.textContent = "Your message was sent successfully. Thank you for contacting us.";
+      feedback.dataset.state = "success";
+      feedback.hidden = false;
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      feedback.textContent = "Sorry, your message could not be sent. Please try again.";
+      feedback.dataset.state = "error";
+      feedback.hidden = false;
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+    }
+  });
 }
 </script>
 <script type="module" src="./app.js"></script>
