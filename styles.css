@@ -62,3 +62,25 @@ input[type="range"]{accent-color:var(--forest)}
 .collage-fade{animation:collageFade 5s ease-in-out infinite}
 @keyframes petalFall{0%{transform:translate3d(0,-40px,0) rotate(0deg);opacity:0}10%{opacity:.9}100%{transform:translate3d(-38px,108vh,0) rotate(-300deg);opacity:0}}
 .petal{position:absolute;top:-40px;animation-name:petalFall;animation-timing-function:linear;animation-iteration-count:infinite;pointer-events:none;z-index:4}
+
+body, [data-theme]{
+  transition:background-color .2s ease,color .2s ease;
+}
+
+input[type="file"]{
+  color:var(--muted);
+}
+
+input[type="file"]::file-selector-button{
+  cursor:pointer;
+  transition:filter .15s ease,transform .15s ease;
+}
+
+input[type="file"]::file-selector-button:hover{
+  filter:brightness(.92);
+  transform:translateY(-1px);
+}
+
+[role="alert"], [role="status"]{
+  overflow-wrap:anywhere;
+}

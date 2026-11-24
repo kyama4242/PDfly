@@ -15,6 +15,8 @@ PDfly is a polished, responsive everyday tools dashboard for working quickly wit
 
 [View the live GitHub Pages demo](https://kyama4242.github.io/PDfly/)
 
+The site uses relative paths for styles, scripts, images, and the favicon so assets continue to resolve from the `/PDfly/` repository subpath on GitHub Pages.
+
 ## UI preview
 
 `[Add a screenshot of the PDfly dashboard here]`

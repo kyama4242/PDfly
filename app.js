@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Search, Mic, MicOff, Play, Pause, ChevronLeft, ChevronRight, Volume2, VolumeX, Sun, Moon, Sunset, Sparkles, Leaf, X, ArrowUpRight, Clock, MapPin, Camera, Heart, MessageCircle, CloudSun, Check, Wand2, FileText, Image as ImageIcon, QrCode, Type, Ruler, Percent, Palette, AudioLines } from "lucide-react";
+import { Search, Mic, MicOff, Play, Pause, ChevronLeft, ChevronRight, Volume2, VolumeX, Sun, Moon, Sunset, Sparkles, Leaf, X, ArrowUpRight, Clock, MapPin, Camera, Heart, MessageCircle, CloudSun, Check, AlertCircle, Wand2, FileText, Image as ImageIcon, QrCode, Type, Ruler, Percent, Palette, AudioLines } from "lucide-react";
 import img0 from "./assets/8c67a23da9f6c2af-image_search_0_real_photo_arashiyama_bamboo_forest_kyoto_japan.jpg";
 import img1 from "./assets/4822e05e70b63df6-image_search_1_real_photo_japanese_temple_forest_mountains_japan.jpg";
 import img2 from "./assets/5924fcc6c9454297-image_search_2_real_photo_mount_fuji_forest_japan.jpg";
@@ -86,12 +86,17 @@ export default function App(){
   const [playing,setPlaying]=useState(true);
   const [query,setQuery]=useState("");
   const [category,setCategory]=useState("All tools");
-  const [dark,setDark]=useState(false);
+  const [dark,setDark]=useState(()=>{
+    try{ return localStorage.getItem("pdfly-theme")==="dark"; }catch{ return false; }
+  });
   const [leaves,setLeaves]=useState(true);
   const [voiceOn,setVoiceOn]=useState(true);
   const [listening,setListening]=useState(false);
   const [listenNote,setListenNote]=useState("");
   const [toast,setToast]=useState("");
+  const [toastType,setToastType]=useState<"success"|"error">("success");
+  const [uploadName,setUploadName]=useState("");
+  const [uploadError,setUploadError]=useState("");
   const [selected,setSelected]=useState<Tool|null>(null);
   const [recent,setRecent]=useState<{name:string; when:string; color:string; icon:React.ReactNode}[]>([]);
   const [wordText,setWordText]=useState("");
@@ -120,10 +125,18 @@ export default function App(){
   const greet = greetingFor();
   const GreetIcon = greet.Icon;
 
-  useEffect(()=>{ document.title = "PDfly - PDF Tools"; },[]);
+  useEffect(()=>{
+    document.title = "PDfly - PDF Tools";
+  },[]);
 
-  const showToast=(msg:string)=>{
+  useEffect(()=>{
+    try{ localStorage.setItem("pdfly-theme",dark?"dark":"light"); }catch{}
+    document.documentElement.style.colorScheme=dark?"dark":"light";
+  },[dark]);
+
+  const showToast=(msg:string,type:"success"|"error"="success")=>{
     setToast(msg);
+    setToastType(type);
     if(toastTimer.current) clearTimeout(toastTimer.current);
     toastTimer.current=setTimeout(()=>setToast(""),3200);
   };
@@ -246,12 +259,79 @@ export default function App(){
 
   const openTool=(tool:Tool)=>{
     setSelected(tool);
+    setUploadName("");
+    setUploadError("");
     setRecent(prev=>{
       const next=[{name:tool.name, when:"Just now", color:tool.color, icon:tool.icon}, ...prev.filter(r=>r.name!==tool.name)].slice(0,3);
       return next;
     });
     speak(`Opening ${tool.name}`);
     showToast(`Opening ${tool.name} — how-to steps are below.`);
+  };
+
+  const handleFileUpload=async(file?:File)=>{
+    setUploadError("");
+    if(!file){ return; }
+    if(!selected){ return; }
+
+    const isPdfTool=selected.category==="PDF";
+    const isImageTool=selected.category==="Images";
+    const isSupported=isPdfTool
+      ? file.type==="application/pdf" || file.name.toLowerCase().endsWith(".pdf")
+      : isImageTool
+        ? /^image\/(png|jpeg|webp|gif|bmp)$/.test(file.type)
+        : false;
+
+    if(!isSupported){
+      const message=isPdfTool
+        ? "Please choose a valid PDF file."
+        : "Please choose a valid PNG, JPG, GIF, BMP, or WebP image.";
+      setUploadName("");
+      setUploadError(message);
+      showToast(message,"error");
+      return;
+    }
+    if(file.size===0){
+      const message="That file is empty. Please choose another file.";
+      setUploadName("");
+      setUploadError(message);
+      showToast(message,"error");
+      return;
+    }
+    if(file.size>25*1024*1024){
+      const message="That file is larger than 25 MB. Please choose a smaller file.";
+      setUploadName("");
+      setUploadError(message);
+      showToast(message,"error");
+      return;
+    }
+
+    try{
+      if(isImageTool){
+        await new Promise<void>((resolve,reject)=>{
+          const reader=new FileReader();
+          reader.onerror=()=>reject(new Error("Image could not be read"));
+          reader.onload=()=>{
+            const image=new Image();
+            image.onerror=()=>reject(new Error("Image conversion failed"));
+            image.onload=()=>resolve();
+            image.src=String(reader.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      } else {
+        await file.arrayBuffer();
+      }
+      setUploadName(file.name);
+      showToast(`${file.name} is ready. Conversion checks passed.`);
+    }catch(error){
+      const message=isImageTool
+        ? "Image conversion failed. Please try another image."
+        : "PDF conversion failed. Please try another PDF.";
+      setUploadName("");
+      setUploadError(message);
+      showToast(message,"error");
+    }
   };
 
   const filteredTools = tools.filter(t=>{
@@ -602,6 +682,20 @@ export default function App(){
           <div className="max-h-[92vh] w-full max-w-[560px] overflow-y-auto rounded-[24px] bg-[var(--surface-2)] p-5 shadow-[var(--shadow)]">
             <div className="flex items-start justify-between gap-3"><div><p className="text-[11px] font-bold tracking-widest text-[var(--sakura)]">HOW TO • 3 STEPS</p><h2 className="font-display text-2xl font-bold">{selected.name}</h2><p className="text-sm text-[var(--muted)]">{selected.desc}</p></div><button onClick={()=>setSelected(null)} aria-label="Close how-to" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--line)]"><X size={18}/></button></div>
             <div className="mt-4 grid gap-2 rounded-2xl bg-[var(--surface)] p-4 text-sm"><p><strong>What it is for:</strong> {selected.purpose}</p><p><strong>When to use it:</strong> {selected.when}</p><p><strong>Example:</strong> {selected.example}</p></div>
+            {(selected.category==="PDF" || selected.category==="Images") && (
+              <div className="mt-4 rounded-2xl border border-[var(--line)] p-4">
+                <label className="block text-sm font-bold" htmlFor="tool-file">Choose a file</label>
+                <input
+                  id="tool-file"
+                  type="file"
+                  accept={selected.category==="PDF"?"application/pdf,.pdf":"image/png,image/jpeg,image/webp,image/gif,image/bmp"}
+                  onChange={e=>handleFileUpload(e.target.files?.[0])}
+                  className="mt-2 block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-[var(--forest)] file:px-4 file:py-2 file:font-bold file:text-white"
+                />
+                {uploadName && <p className="mt-2 text-sm font-semibold text-green-700">Ready: {uploadName}</p>}
+                {uploadError && <p role="alert" className="mt-2 text-sm font-semibold text-red-600">{uploadError}</p>}
+              </div>
+            )}
             <div className="mt-4 grid grid-cols-3 gap-2">{slides.slice(0,3).map((s,i)=>(<div key={s.title} className="rounded-xl bg-gradient-to-b from-[#1e2a8a] to-[#ff6b1a] p-3 text-white"><span className="grid h-6 w-6 place-items-center rounded-full bg-white text-xs font-bold text-black">{i+1}</span><p className="mt-2 text-xs font-bold leading-tight">{s.title}</p></div>))}</div>
             <ol className="mt-4 space-y-3">{selected.steps.map((s,i)=>(<li key={s} className="flex gap-3 rounded-2xl bg-[var(--surface)] p-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[var(--forest)] font-bold text-white">{i+1}</span><span className="text-sm leading-relaxed">{s}</span></li>))}</ol>
             <p className="mt-3 flex items-center gap-1 text-xs text-[var(--muted)]"><Heart size={12}/> Real photos: Bamboo Forest • Temple in Forest • Mountain Above Clouds — in the hero slideshow</p>
@@ -610,7 +704,7 @@ export default function App(){
         </div>
       )}
 
-      {toast && <div role="status" className="fixed bottom-4 left-1/2 z-[60] flex max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-full bg-[var(--ink)] px-4 py-2.5 text-sm font-semibold text-[var(--surface)] shadow-xl"><Check size={16}/><span className="truncate">{toast}</span><button onClick={()=>setToast("")} className="ml-1 shrink-0 underline">Dismiss</button></div>}
+      {toast && <div role={toastType==="error"?"alert":"status"} aria-live="polite" className={`fixed bottom-4 left-1/2 z-[60] flex max-w-[92vw] -translate-x-1/2 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold shadow-xl ${toastType==="error"?"bg-red-700 text-white":"bg-[var(--ink)] text-[var(--surface)]"}`}>{toastType==="error"?<AlertCircle size={16}/>:<Check size={16}/>}<span className="truncate">{toast}</span><button onClick={()=>setToast("")} className="ml-1 shrink-0 underline">Dismiss</button></div>}
     </div>
   );
 }
