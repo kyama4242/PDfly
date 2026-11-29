@@ -36,4 +36,4 @@ PDfly/
 
 ## Run locally
 
-Open `index.html` directly in a browser. No build step is required.
+Open `index.html` directly in a browser. `styles.css` is plain browser-ready CSS, so no build step is required.
